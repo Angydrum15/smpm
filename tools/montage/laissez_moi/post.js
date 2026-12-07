@@ -1,5 +1,5 @@
 // ---------- background, HUD, captions, render ----------
-const DUR=48.6;
+const DUR=51.8;
 const interp=(x,xs,ys)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++){if(x<=xs[i]){const k=(x-xs[i-1])/(xs[i]-xs[i-1]||1);return ys[i-1]+k*(ys[i]-ys[i-1])}}return ys[ys.length-1]};
 const N2O=t=>interp(t,WARP.n,WARP.o),O2N=t=>interp(t,WARP.o,WARP.n);
 const tint=document.getElementById('tint');
@@ -17,7 +17,7 @@ const G=[];{let cur=[];WW.forEach((w,i)=>{cur.push(w);const txt=cur.map(x=>x.w).
 G.forEach((g,i)=>{g.s=g[0].s;g.e=i<G.length-1?Math.min(G[i+1][0].s,g[g.length-1].e+.6):g[g.length-1].e+.5;g.html=g.map(w=>{const c=(KW.find(k=>k[0].test(w.w))||[])[1];return [w.w.replace(/[«»"]/g,'').trim(),c]})});
 let lastG=-1;
 function caption(t){let gi=-1;for(let i=0;i<G.length;i++){if(t>=G[i].s-0.03&&t<G[i].e){gi=i;break}}
-  if(gi<0||t>47.25){cap.style.opacity=0;return}cap.style.opacity=1;const g=G[gi];
+  if(gi<0||t>50.32){cap.style.opacity=0;return}cap.style.opacity=1;const g=G[gi];
   if(gi!==lastG){cap.innerHTML=g.html.map(h=>`<span>${h[0]}</span>`).join(' ');lastG=gi}
   const sp=cap.children;
   g.forEach((w,j)=>{const on=t>=w.s-0.02;const act=on&&(j==g.length-1||t<g[j+1].s);const c=g.html[j][1];const e=sp[j];if(!e)return;
@@ -38,7 +38,7 @@ function render(tn){const t=N2O(tn);
   // scenes
   let ch='';
   for(const s of SC){const vis=t>=s.a-0.001&&t<s.b+0.0;s.el.style.display=vis?'':'none';if(vis){sceneT(s,t);s.upd(t,s);ch=s.ch||ch}}
-  const cc=(SC.find(s=>t>=s.a&&t<s.b)||SC[0]).col;chl.textContent=ch.replace(/^(\d+) · /,'$1 · ');chd.style.background=cc;prg.style.background=cc;prg.style.width=(clamp(tn/47.25)*100)+'%';rec.style.opacity=Math.floor(t*2)%2?0.25:1;
+  const cc=(SC.find(s=>t>=s.a&&t<s.b)||SC[0]).col;chl.textContent=ch.replace(/^(\d+) · /,'$1 · ');chd.style.background=cc;prg.style.background=cc;prg.style.width=(clamp(tn/50.32)*100)+'%';rec.style.opacity=Math.floor(t*2)%2?0.25:1;
   caption(tn);
   let bs=null;for(const s of SC){if(s.bg&&t>=s.a&&t<s.b)bs=s}
   let pr=null;

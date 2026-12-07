@@ -1,5 +1,5 @@
 import numpy as np,wave,json
-SR=48000;DUR=48.6;N=int(DUR*SR)
+SR=48000;DUR=51.8;N=int(DUR*SR)
 def rd(f):
     w=wave.open(f);c=w.getnchannels();x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768;assert w.getframerate()==SR,w.getframerate();return x.reshape(-1,c)
 v=rd('vo_fast.wav')[:,0];V=np.zeros(N);V[:len(v)]=v[:N]
