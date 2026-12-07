@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:700;src:url(a/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(a/inter-tight-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:IT;font-weight:900;src:url(a/inter-tight-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:IT;font-weight:900;src:url(a/inter-tight-latin-ext-900-normal.woff2);unicode-range:U+0100-024F,U+2000-206F}
+@font-face{font-family:JB;font-weight:700;src:url(a/jetbrains-mono-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:IT,'Noto Color Emoji',sans-serif;color:#fff}
+#root{position:absolute;inset:0;overflow:hidden}
+#vw{position:absolute;inset:0;transform-origin:50% 45%}
+#vw img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vr,#vc{mix-blend-mode:screen;opacity:0}
+#fx{position:absolute;inset:0}
+.o{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:nowrap}
+.chip{font-weight:900;font-size:50px;letter-spacing:-.01em;padding:18px 34px;border-radius:999px;background:rgba(10,10,14,.78);border:2.5px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.45);text-transform:uppercase}
+.card{background:linear-gradient(160deg,rgba(24,22,32,.92),rgba(10,10,14,.92));border:2px solid rgba(255,255,255,.16);border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.m{font-family:JB,monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.gold{color:#f7c548}.vio{color:#c9a7ff}.green{color:#33e08a}.rose{color:#ff5c8a}
+.em{font-family:'Noto Color Emoji';line-height:1}
+#prog{position:absolute;left:0;top:0;height:9px;background:linear-gradient(90deg,#b98cff,#f7c548);box-shadow:0 0 18px #b98cff}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at 85% 20%,rgba(255,150,60,.9),transparent 45%),radial-gradient(circle at 10% 80%,rgba(190,110,255,.7),transparent 50%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.35) 100%)}
+.bar{height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:17px}
+svg{overflow:visible}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+ <filter id="mb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter>
+ <filter id="fr"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+ <filter id="fc"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div id="root">
+ <div id="vw"><img id="v"><img id="vr" style="filter:url(#fr)"><img id="vc" style="filter:url(#fc)"></div>
+ <div id="leak"></div><div id="vig"></div>
+ <div id="fx"></div>
+ <div id="prog"></div>
+ <div id="fl"></div>
+</div>
+<script src="a/icons.js"></script>
+<script src="fx.js"></script>
+</body></html>
