@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:500;src:url(a/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(a/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(a/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(a/inter-tight-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:IT;font-weight:900;src:url(a/inter-tight-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:IT;font-weight:800;src:url(a/inter-tight-latin-ext-800-normal.woff2);unicode-range:U+0100-024F,U+2000-206F}
+@font-face{font-family:IT;font-weight:900;src:url(a/inter-tight-latin-ext-900-normal.woff2);unicode-range:U+0100-024F,U+2000-206F}
+@font-face{font-family:JB;font-weight:500;src:url(a/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(a/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:MS;font-weight:800;src:url(a/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;src:url(a/montserrat-latin-900-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050506}
+#tint{position:absolute;left:-200px;top:-100px;width:1480px;height:1700px;border-radius:50%;filter:blur(40px)}
+#tint2{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.9),transparent 60%)}
+body{font-family:IT,'Noto Color Emoji',sans-serif;color:#fff}
+#root{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:-60px}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:90px 90px}
+#stage{position:absolute;inset:0}
+.scene{position:absolute;inset:0;transform-origin:50% 42%}
+.c{position:absolute;left:540px;top:800px;transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
+.h{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+.m{font-family:JB,monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tag{font-family:JB;font-weight:700;font-size:34px;letter-spacing:.16em;padding:14px 26px;border-radius:12px;text-transform:uppercase}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1.5px solid rgba(255,255,255,.14);border-radius:36px;backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.gold{color:#f4c24d}.rose{color:#ff5c8a}.red{color:#ff3b3b}.green{color:#2bd97c}.blue{color:#5aa9ff}
+.glow{text-shadow:0 0 40px currentColor}
+.em{font-family:'Noto Color Emoji';line-height:1}
+#hud{position:absolute;left:0;right:0;top:0;height:170px;pointer-events:none}
+#cap{position:absolute;left:70px;right:70px;top:1290px;text-align:center;font-weight:800;font-size:72px;line-height:1.1;letter-spacing:-.035em}
+#cap span{display:inline-block;margin:0 .1em;text-shadow:0 4px 30px rgba(0,0,0,.9)}
+#grain{position:absolute;inset:0;opacity:.045;mix-blend-mode:overlay;background-size:1080px 1920px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(0,0,0,.8) 100%)}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
+.bar{height:22px;border-radius:11px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:11px}
+svg{overflow:visible}
+#whip{position:absolute;top:0;bottom:0;width:520px;left:-600px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);filter:blur(30px);mix-blend-mode:screen;opacity:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+</style></head><body>
+<div id="root">
+ <div id="bg"><img id="bgv" style="position:absolute;left:60px;top:60px;width:1080px;height:1920px;object-fit:cover;opacity:0"><div id="tint"></div><div id="tint2"></div></div>
+ <div id="stage"></div>
+ <div id="cap"></div>
+ <div id="hud"></div>
+ <div id="whip"></div><div id="leak"></div><div id="vig"></div><div id="grain"></div><div id="fl"></div>
+</div>
+<script src="a/icons.js"></script>
+<script src="words.js"></script><script>window.WARP={o:[0,200],n:[0,200]};</script>
+<script src="engine.js"></script>
+<script src="lib.js"></script><script src="scenes.js"></script>
+<script src="post.js"></script>
+</body></html>
