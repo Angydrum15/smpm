@@ -1,0 +1,2 @@
+ex(){ rm -rf clips/$1; mkdir -p clips/$1; ffmpeg -v error -y -ss $3 -t $4 -i in/$2 -filter_complex "[0:v]split=4[b][x][y][z];[x]crop=130:130:0:430,boxblur=14:3[X];[y]crop=150:150:426:730,boxblur=14:3[Y];[z]crop=120:140:456:0,boxblur=14:3[Z];[b][X]overlay=0:430:enable='lt(t,$5)'[b1];[b1][Y]overlay=426:730:enable='gte(t,$6)'[b2];[b2][Z]overlay=456:0,fps=30,scale=540:960" -q:v 4 clips/$1/%04d.jpg; echo $1 $(ls clips/$1|wc -l); }
+ex hotel v4.mp4 3 6 7 0
