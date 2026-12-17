@@ -3,12 +3,12 @@ SR=48000;DUR=115.0;N=int(DUR*SR)
 def rd(f):
     w=wave.open(f);c=w.getnchannels();x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768;assert w.getframerate()==SR,w.getframerate();return x.reshape(-1,c)
 v=rd('vo_fast.wav')[:,0];V=np.zeros(N);V[:len(v)]=v[:N]
-m=rd('instr.wav');M=np.zeros((N,2));M[:min(N,len(m))]=m[:N]
+m=rd('instr.wav')[int(5.0*SR):];M=np.zeros((N,2));M[:min(N,len(m))]=m[:N]
 def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);X*=(1/(1+(fc/np.maximum(f,1))**4))[:,None] if X.ndim>1 else 1/(1+(fc/np.maximum(f,1))**4);return np.fft.irfft(X,len(x),axis=0)
 vs=V[np.abs(V)>0.02];vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
 mr=np.sqrt(np.mean(hp(M)**2))
-G=vr/mr*10**(-14/20);print('music gain',G)
+G=vr/mr*10**(-12/20);print('music gain',G)
 S=np.load('sfxlib2.npy',allow_pickle=True).item();X=np.zeros((N,2))
 SUB={'ding':('whs2',.7),'shine':('whs3',.8),'blip':('click',.9),'tick':('click',.7),'notif':('notif',.55),'coin':('coin',.55),'success':('success',.7),
      'whoosh':('whs1',1.35),'whoosh2':('whs2',1.35),'swish':('whs3',1.3),'riser':('riser2',1.1),'pop2':('popup',1.0),'key':('typew',.9),'click':('click',1.3),'boom':('boomdeep',1.45),'impact':('impact',1.15),'alarm':('alarm',.7)}
