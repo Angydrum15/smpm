@@ -8,7 +8,7 @@ def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);X*=(1/(1+(fc/np.maximum(f,1))**4))[:,None] if X.ndim>1 else 1/(1+(fc/np.maximum(f,1))**4);return np.fft.irfft(X,len(x),axis=0)
 vs=V[np.abs(V)>0.02];vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
 mr=np.sqrt(np.mean(hp(M)**2))
-G=vr/mr*10**(-12/20);print('music gain',G)
+G=vr/mr*10**(-11/20);print('music gain',G)
 S=np.load('sfxlib2.npy',allow_pickle=True).item();X=np.zeros((N,2))
 SUB={'ding':('whs2',.7),'shine':('whs3',.8),'blip':('click',.9),'tick':('click',.7),'notif':('notif',.55),'coin':('coin',.55),'success':('success',.7),
      'whoosh':('whs1',1.35),'whoosh2':('whs2',1.35),'swish':('whs3',1.3),'riser':('riser2',1.1),'pop2':('popup',1.0),'key':('typew',.9),'click':('click',1.3),'boom':('boomdeep',1.45),'impact':('impact',1.15),'alarm':('alarm',.7)}
