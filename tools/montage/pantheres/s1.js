@@ -88,24 +88,24 @@ function LEG(a0,b0,src,w,h,pos,n,nm,tn,extra,upx,col){
   },(t,s)=>{pop(s.f,t,a0+.02,{from:.6,r:-14,dy:120,blur:10});if(t>a0+.4)T(s.f,{r:-3+Math.sin(t*1.2)*1.5,o:1,s:1+.02*(t-a0)});slide(s.nm,t,tn-.05,{dx:-700,blur:16});if(upx)upx(t,s)},{tr:'left',col:col||GJ,ch:C2});
 }
 // 9. GUY-ROGER NZAMBA — L'ATTAQUANT QUI FAISAIT LEVER TOUT LE STADE
-LEG(23.72,27.33,'img/p1.jpg',420,600,'50% 30%','01','GUY-ROGER NZAMBA',24.14,(el,s)=>{
+LEG(23.72,27.33,'img/nz.jpg',440,560,'50% 25%','01','GUY-ROGER NZAMBA',24.14,(el,s)=>{
   s.r=N('div','c tag',`⚽ L'ATTAQUANT`,el,'top:1320px;background:${GV};color:#fff;font-size:40px'.replace('${GV}',GV));
   s.u=N('div','c m',`↑ TOUT LE STADE DEBOUT ↑`,el,'top:1420px;font-size:34px;color:${GJ}'.replace('${GJ}',GJ));
   sfx(25.26,'pop',.8);sfx(26.3,'success',.5);
 },(t,s)=>{pop(s.r,t,25.24,{dy:30});pop(s.u,t,26.2,{dy:40});if(t>26.5)T(s.u,{y:-Math.abs(Math.sin(t*6))*12,o:1})});
 // 10. FRANÇOIS AMÉGASSE — LE CAPITAINE
-LEG(27.33,29.25,'img/p2.jpg',420,600,'50% 25%','02','FRANÇOIS AMÉGASSE',27.4,(el,s)=>{
+LEG(27.33,29.25,'img/p1.jpg',420,600,'50% 30%','02','FRANÇOIS AMÉGASSE',27.4,(el,s)=>{
   s.r=N('div','c',`<div style="display:flex;align-items:center;gap:18px"><div style="width:80px;height:80px;border-radius:50%;background:${GJ};color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:52px">C</div><div class="h" style="font-size:56px">LE CAPITAINE</div></div>`,el,'top:1330px');
   sfx(28.59,'pop',.9);
 },(t,s)=>{pop(s.r,t,28.56,{from:1.8,blur:8})});
 // 11. PIERRE AUBAMEYANG, LE PÈRE — VERT, JAUNE, BLEU
-LEG(29.25,33.89,'img/p3.jpg',520,560,'50% 20%','03','PIERRE AUBAMEYANG',29.3,(el,s)=>{
+LEG(29.25,33.89,'img/p2.jpg',420,600,'50% 25%','03','PIERRE AUBAMEYANG',29.3,(el,s)=>{
   s.p=N('div','c tag',`LE PÈRE`,el,'top:1320px;background:#fff;color:#111;font-size:40px');
   s.fl=N('div','c',`<div style="display:flex;gap:16px">${[['VERT',GV],['JAUNE',GJ],['BLEU',GB]].map(c=>`<div class="fc" style="width:250px;height:90px;border-radius:14px;background:${c[1]};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:${c[0]=='JAUNE'?'#111':'#fff'}">${c[0]}</div>`).join('')}</div>`,el,'top:1440px');
   sfx(30.63,'pop',.8);[32.35,32.91,33.47].forEach(x=>sfx(x,'pop2',.9));
 },(t,s)=>{pop(s.p,t,30.2,{dy:30});const fc=s.fl.querySelectorAll('.fc');T(s.fl,{o:t>31.9?1:0});[32.3,32.86,33.42].forEach((x,i)=>{fc[i].style.transform=`scale(${t<x?0:oB(P(t,x,.3))})`})});
 // 12. PUIS DANIEL COUSIN
-LEG(33.89,35.27,'img/p4.jpg',520,560,'50% 20%','04','DANIEL COUSIN',34.59,(el,s)=>{
+LEG(33.89,35.27,'img/p3.jpg',520,560,'50% 20%','04','DANIEL COUSIN',34.59,(el,s)=>{
   s.p=N('div','c m',`PUIS IL Y A EU…`,el,'top:340px;font-size:40px;color:#bbb');
 },(t,s)=>{slide(s.p,t,33.92,{dy:-30})});
 // 13. PIERRE-EMERICK AUBAMEYANG — BALLON D'OR AFRICAIN
