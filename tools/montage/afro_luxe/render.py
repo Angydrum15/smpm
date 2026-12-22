@@ -287,7 +287,7 @@ CUT=((1.5,.8),(2.5,.7),(3.5,.55),(4.0,.75),(5.0,.95))
 FAST=((1.5,1.6),(2.5,3.3),(3.5,3.7),(4.0,4.35),(5.0,5.75))
 VG=1-.38*clip(((np.arange(OW)[None]/OW-.5)**2+(np.arange(OH)[:,None]/OH-.5)**2)*2-.22,0,1)
 def frame(i):
-    t=i/FPS;n=8 if 4<=t<4.3 or 5<=t<5.3 else 4 if any(a<=t<b for a,b in FAST) else 1
+    t=i/FPS*130/120;n=8 if 4<=t<4.3 or 5<=t<5.3 else 4 if any(a<=t<b for a,b in FAST) else 1
     F=sum(scene(t+j/n*.5/FPS) for j in range(n))/n
     fl=sum(I*pulse(t,c,.075) for c,I in CUT)
     b=clip(F-.72,0,1.5);q=cv2.resize(b,(OW//4,OH//4),interpolation=cv2.INTER_AREA)
