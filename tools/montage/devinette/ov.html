@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:500;src:url(a/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(a/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(a/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(a/inter-tight-latin-800-normal.woff2),url(a/inter-tight-latin-ext-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:900;src:url(a/inter-tight-latin-900-normal.woff2),url(a/inter-tight-latin-ext-900-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(a/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:IT,sans-serif;color:#fff}
+.abs{position:absolute}
+#fs{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:60px;right:60px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sm{font-weight:600;font-size:50px;letter-spacing:-.01em;line-height:1.08;white-space:nowrap}
+.kw{font-weight:900;letter-spacing:-.045em;line-height:.92;white-space:nowrap;padding:0 .06em}
+.kw.i{font-style:italic}
+.kw.acc{font-style:italic;color:#f2c879}
+.w{display:inline-block;margin:0 .13em;will-change:transform,filter,opacity}
+.shad .w{text-shadow:0 3px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
+.eb{font-family:JB;font-weight:700;font-size:30px;letter-spacing:.2em;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);margin-bottom:22px;backdrop-filter:blur(6px)}
+.pill{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:22px 40px;font-weight:800;font-size:44px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card{background:rgba(250,250,252,.96);color:#111;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.lz{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;align-items:center;gap:30px;opacity:0}
+.tile{width:210px;height:210px;border-radius:52px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.5)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;align-items:center;gap:26px;padding:22px 34px;font-weight:800;font-size:50px;letter-spacing:-.02em}
+.ic{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.h{font-weight:900;color:#fff}.m{font-family:JB;font-weight:700;letter-spacing:.15em}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="fs"></div>
+<div id="lzs"></div>
+<div id="caps"></div>
+<div id="flash"></div>
+<script src="a/icons.js"></script>
+<script src="groups.js"></script>
+<script>
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,t0,d)=>clamp((t-t0)/d);
+const oC=x=>1-Math.pow(1-x,3);const oB=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const ico=(n,s,c='#fff')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="${IC[n]}" fill="${c}"/></svg>`;
+const SFX=[];const sfx=(t,n,g=1)=>SFX.push([t,n,g]);
+
+/* ---------- full-screen inserts ---------- */
+const FS=[
+ {a:40.45,b:42.17,th:'w',capY:1480,html:`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#ececec 55%,#bdbdbd 100%)"></div><img class="obj abs" src="img/iphone.jpg" style="left:190px;top:330px;width:700px;mix-blend-mode:multiply">`},
+ {a:55.10,b:56.80,th:'w',capY:1500,html:`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#eaeaea 55%,#b8b8b8 100%)"></div><div class="obj abs" style="left:290px;top:180px;width:500px;transform:rotate(-6deg)"><div style="display:none"></div><img src="a/applecard.png" style="width:500px;border-radius:16px;box-shadow:0 50px 90px rgba(0,0,0,.35)"></div>`},
+ {a:81.80,b:83.62,th:'d',capY:1260,html:`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#1d1d1f 0%,#0a0a0a 70%,#000 100%)"></div><img class="obj abs" src="a/logo.png" style="left:140px;top:560px;width:800px">`},
+ {a:96.95,b:98.45,th:'w',capY:1520,html:`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#ebebeb 55%,#bababa 100%)"></div><div class="obj abs" style="left:0;right:0;top:330px;height:700px">
+   <div class="abs c1" style="left:150px;top:90px;transform:rotate(-14deg)"><img src="img/ps.jpg" style="width:330px;border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.35)"></div>
+   <div class="abs c3" style="left:600px;top:90px;transform:rotate(14deg)"><div style="width:330px;height:462px;border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.35);background:linear-gradient(160deg,#3a3f4a,#111318);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px"><div style="width:140px;height:140px;background:#e2231a;border-radius:16px;transform:rotate(15deg);display:flex;align-items:center;justify-content:center"><div style="width:46px;height:46px;background:#111318"></div></div><div class="h" style="font-size:56px">ROBLOX</div><div class="m" style="font-size:20px;color:#aaa">CARTE CADEAU</div></div></div>
+   <div class="abs c2" style="left:370px;top:20px"><img src="a/applecard.png" style="width:340px;border-radius:18px;box-shadow:0 50px 90px rgba(0,0,0,.4)"></div></div>`},
+];
+const fsEl=document.getElementById('fs');let fsCur=-1;
+function doFS(t){
+  let k=FS.findIndex(f=>t>=f.a-0.12&&t<f.b+0.12);
+  if(k!==fsCur){fsEl.innerHTML=k>=0?FS[k].html:'';fsCur=k;}
+  if(k<0){fsEl.style.opacity=0;return null}
+  const f=FS[k];const o=Math.min(P(t,f.a-0.12,0.12),1-P(t,f.b,0.12));
+  fsEl.style.opacity=o;
+  const ob=fsEl.querySelector('.obj');const p=oC(P(t,f.a-0.12,0.5));
+  if(ob){ob.style.transform=(ob.dataset.base||(ob.dataset.base=ob.style.transform||''))+` translateY(${lerp(60,0,p)}px) scale(${lerp(1.12,1,p)+0.04*P(t,f.a,f.b-f.a)})`;}
+  if(k===3){[['c1',0],['c2',.18],['c3',.09]].forEach(([c,d])=>{const e=fsEl.querySelector('.'+c);const q=oB(P(t,f.a+d,.4));e.style.opacity=clamp(q*3);e.style.marginTop=lerp(300,0,q)+'px'})}
+  return o>0.5?f:null;
+}
+FS.forEach(f=>{sfx(f.a-0.18,'whs2',0.8)});
+
+/* ---------- lower-zone overlays ---------- */
+const LZ=[];const lzRoot=document.getElementById('lzs');
+function lz(a,b,html,upd,top=150){const e=$(`<div class="lz" style="top:${top}px">${html}</div>`);lzRoot.appendChild(e);LZ.push({a,b,e,upd});}
+const commentSVG=`<svg viewBox="0 0 24 24" width="56" height="56"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#111"/><circle cx="8" cy="11" r="1.4" fill="#fff"/><circle cx="12" cy="11" r="1.4" fill="#fff"/><circle cx="16" cy="11" r="1.4" fill="#fff"/></svg>`;
+const popIn=(e,t,t0)=>{const q=oB(P(t,t0,.38));e.style.opacity=clamp(P(t,t0,.12));e.style.transform=`scale(${lerp(.6,1,q)}) translateY(${lerp(40,0,q)}px)`};
+// 1 comment pills
+lz(23.15,28.95,`<div style="display:flex;flex-direction:column;align-items:center;gap:24px"><div class="pill p1">${commentSVG}Ta réponse en commentaire</div><div class="pill p2" style="background:#f2c879">＠ Tague un ami</div></div>`,(e,t)=>{popIn(e.querySelector('.p1'),t,23.25);popIn(e.querySelector('.p2'),t,25.5)});
+sfx(23.25,'popup',.8);sfx(25.5,'popup',.8);
+// 2 storage alert
+lz(44.55,53.45,`<div class="card" style="width:820px;padding:40px 46px;display:flex;flex-direction:column;gap:22px">
+ <div style="display:flex;align-items:center;gap:24px"><div class="ic" style="background:linear-gradient(180deg,#5ac8fa,#1e7cf2)">${ico('icloud',56)}</div><div><div style="font-weight:900;font-size:50px;letter-spacing:-.02em">Stockage saturé</div><div class="sub" style="font-weight:600;font-size:34px;color:#666">Espace insuffisant sur cet iPhone</div></div></div>
+ <div style="height:30px;border-radius:15px;background:#e4e4e8;overflow:hidden"><div class="bar" style="height:100%;width:100%;background:#ff3b30;border-radius:15px"></div></div>
+ <div style="display:flex;justify-content:space-between;font-family:JB;font-weight:700;font-size:28px;color:#555"><span class="pct">100 %</span><span>iPhone</span></div></div>`,(e,t)=>{
+  const c=e.firstChild;popIn(c,t,44.62);
+  let p=1;if(t>47.0)p=1-0.14*oC(P(t,47.0,2.6));if(t>51.45)p=lerp(p,1,oC(P(t,51.45,.35)));
+  const bar=c.querySelector('.bar');bar.style.width=(p*100)+'%';bar.style.background=p>0.97?'#ff3b30':'#ff9f0a';
+  c.querySelector('.pct').textContent=Math.round(p*100)+' %';
+  const sh=t>51.45&&t<52.0?Math.sin((t-51.45)*70)*14*(1-P(t,51.45,.55)):0;c.style.transform+=` translateX(${sh}px)`;
+  c.querySelector('.sub').textContent=t>47&&t<51.45?'Suppression en cours…':'Espace insuffisant sur cet iPhone';
+ });
+sfx(44.62,'notif',1.0);sfx(47.1,'swish',.5);sfx(48.1,'swish',.5);sfx(51.45,'error',.8);
+// 3 iCloud
+lz(60.45,62.15,`<div class="card" style="display:flex;align-items:center;gap:26px;padding:26px 44px 26px 30px;border-radius:999px"><div class="ic" style="width:110px;height:110px;border-radius:999px;background:linear-gradient(180deg,#5ac8fa,#1e7cf2)">${ico('icloud',70)}</div><div style="font-weight:900;font-size:56px;letter-spacing:-.03em">+ de stockage iCloud</div></div>`,(e,t)=>popIn(e.firstChild,t,60.55));
+sfx(60.55,'popup',.7);
+// 4 apps row
+lz(63.45,66.15,`<div class="tile t1"><img src="a/applemusic.png"></div><div class="tile t2"><img src="a/snapplus.jpg"></div><div class="tile t3"><img src="a/capcut.jpg"></div>`,(e,t)=>{popIn(e.querySelector('.t1'),t,63.55);popIn(e.querySelector('.t2'),t,64.45);popIn(e.querySelector('.t3'),t,65.0)});
+sfx(63.55,'pop',.7);sfx(64.45,'pop',.7);sfx(65.0,'pop',.7);
+// 5 no bank card
+lz(66.75,67.55,`<div style="position:relative;width:330px;height:210px"><div style="position:absolute;inset:0;border-radius:26px;background:linear-gradient(135deg,#3b3f47,#17191d);box-shadow:0 24px 60px rgba(0,0,0,.45)"><div style="position:absolute;left:30px;top:60px;width:70px;height:52px;border-radius:10px;background:#d9b75e"></div><div style="position:absolute;left:30px;bottom:30px;font-family:JB;font-weight:700;font-size:26px;color:#ccc;letter-spacing:.12em">•••• •••• ••••</div></div><div class="x" style="position:absolute;left:-30px;right:-30px;top:96px;height:20px;border-radius:10px;background:#ff3b30;transform:rotate(-24deg);transform-origin:left center"></div></div>`,(e,t)=>{popIn(e.firstChild,t,66.8);e.querySelector('.x').style.width=(clamp(P(t,67.0,.18))*390)+'px'});
+sfx(67.0,'slash',.6);
+// 6 PlayStation + GTA 6
+lz(69.15,74.6,`<div style="position:relative"><img class="ps" src="img/ps.jpg" style="width:250px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.5)"><div class="gta" style="position:absolute;right:-150px;top:120px;background:#111;color:#fff;font-weight:900;font-size:64px;letter-spacing:-.03em;padding:12px 30px;border-radius:18px;border:4px solid #f2c879;transform:rotate(-8deg)">GTA <span style="color:#f2c879">6</span></div></div>`,(e,t)=>{popIn(e.querySelector('.ps'),t,69.25);const g=e.querySelector('.gta');const q=oB(P(t,71.2,.3));g.style.opacity=t<71.2?0:1;g.style.transform=`rotate(-8deg) scale(${lerp(2.2,1,q)})`},130);
+sfx(69.25,'whs1',.8);sfx(71.25,'stamp',.8);
+// 7 Roblox + Robux
+lz(75.6,78.8,`<div style="position:relative"><div class="rb" style="width:250px;height:350px;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.5);background:linear-gradient(160deg,#3a3f4a,#111318);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="width:110px;height:110px;background:#e2231a;border-radius:12px;transform:rotate(15deg);display:flex;align-items:center;justify-content:center"><div style="width:36px;height:36px;background:#111318"></div></div><div class="h" style="font-size:44px">ROBLOX</div><div class="m" style="font-size:16px;color:#aaa">CARTE CADEAU</div></div><div class="rx" style="position:absolute;right:-170px;top:110px;display:flex;align-items:center;gap:14px;background:#fff;color:#111;font-weight:900;font-size:54px;padding:12px 30px 12px 16px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.4)"><div style="width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7bff9b,#11a84a);border:4px solid #0a6b2e"></div>Robux</div></div>`,(e,t)=>{popIn(e.querySelector('.rb'),t,75.7);popIn(e.querySelector('.rx'),t,77.0)},130);
+sfx(75.7,'whs1',.8);sfx(77.0,'coin',.8);
+// 8/10 Gabon maps (pins)
+const GAB=[[9.6,1.0],[11.33,1.0],[11.33,2.17],[12.3,2.3],[13.29,2.16],[13.2,1.4],[14.0,1.4],[14.48,0.9],[13.9,0.1],[14.3,-0.5],[14.5,-1.4],[14.2,-2.0],[13.6,-2.4],[13.0,-2.2],[12.5,-2.4],[12.0,-2.1],[11.7,-2.9],[11.6,-3.3],[11.1,-3.98],[10.0,-3.0],[9.3,-2.2],[8.8,-1.1],[8.7,-0.65],[9.3,0.0]];
+const px=(lo,la)=>[((lo-8.5)*100),((2.5-la)*100)];
+const gabD=GAB.map((p,i)=>(i?'L':'M')+px(p[0],p[1]).map(v=>v.toFixed(1)).join(' ')).join(' ')+'Z';
+const pinSVG=(c,nm,tx)=>{const [x,y]=px(c[0],c[1]);return `<g class="pin ${nm}" transform="translate(${x},${y})"><circle r="15" fill="#f2c879" stroke="#111" stroke-width="5"/><text x="${tx}" y="10" font-family="IT" font-weight="800" font-size="46" fill="#fff" text-anchor="${tx<0?'end':'start'}" style="paint-order:stroke;stroke:#000;stroke-width:6px">${nm}</text></g>`};
+const map=(pins='')=>`<svg viewBox="-200 -20 1040 680" width="560"><path class="gfill" d="${gabD}" fill="rgba(242,200,121,.18)"/><path class="gline" d="${gabD}" fill="none" stroke="#f2c879" stroke-width="7" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" style="filter:drop-shadow(0 0 12px rgba(0,0,0,.6))"/>${pins}</svg>`;
+const mapUpd=(e,t,t0)=>{e.querySelector('.gline').style.strokeDashoffset=1000*(1-oC(P(t,t0,.9)));e.querySelector('.gfill').style.opacity=oC(P(t,t0+.4,.5));e.firstChild.style.opacity=clamp(P(t,t0,.15))};
+lz(78.8,81.75,map(pinSVG([9.45,0.39],'Libreville',-26)),(e,t)=>{mapUpd(e,t,78.85);const p=e.querySelector('.pin');p.style.opacity=t>79.6?1:0},120);
+lz(84.0,86.15,map(),(e,t)=>mapUpd(e,t,84.05),120);
+lz(105.25,108.65,map(pinSVG([9.45,0.39],'Libreville',-26)+pinSVG([8.78,-0.72],'Port-Gentil',26)+pinSVG([11.58,1.6],'Oyem',-26)+pinSVG([11.06,-1.87],'Mouila',26)),(e,t)=>{mapUpd(e,t,105.3);[['Libreville',106.0],['Port-Gentil',106.68],['Oyem',107.46],['Mouila',108.2]].forEach(([n,a])=>{const p=e.querySelector('.'+n.replace(/ /g,''));p.style.opacity=t>a?1:0})},120);
+sfx(78.9,'whs3',.6);sfx(84.05,'whs3',.6);sfx(105.3,'whs3',.6);[106.0,106.68,107.46,108.2].forEach(a=>sfx(a,'pop',.55));
+// 9 contacts
+const contactCard=(cls='')=>`<div class="card ${cls}" style="width:840px;padding:18px 10px;display:flex;flex-direction:column">
+ <div class="row r1"><div class="ic" style="background:#25d366">${ico('whatsapp',54)}</div><span>+33 7 51 23 78 53</span></div>
+ <div class="row r2"><div class="ic" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)">${ico('instagram',54)}</div><span>@archangethestore_</span></div>
+ <div class="row r3"><div class="ic" style="background:#e40000">${ico('airtel',54)}</div><span>Paiement Airtel Money</span></div></div>`;
+lz(86.2,92.5,contactCard(),(e,t)=>{popIn(e.firstChild,t,86.95);[['.r1',86.95],['.r2',89.3],['.r3',90.4]].forEach(([c,a])=>{const r=e.querySelector(c);const q=oC(P(t,a,.35));r.style.opacity=q;r.style.display=t<a?'none':'flex';r.style.transform=`translateX(${lerp(-60,0,q)}px)`})},140);
+sfx(86.95,'popup',.8);sfx(89.3,'pop',.7);sfx(90.4,'coin',.7);
+// 11 end
+lz(108.6,111.2,`<div style="display:flex;flex-direction:column;align-items:center;gap:22px"><div class="pill e1">${commentSVG}Dis-le en commentaire</div>${contactCard('e2').replace('<div class="row r3">','<div class="row r3" style="display:none">')}</div>`,(e,t)=>{popIn(e.querySelector('.e1'),t,108.7);popIn(e.querySelector('.e2'),t,109.2)},120);
+sfx(108.7,'popup',.8);
+
+/* ---------- riddle chips (eyebrows) ---------- */
+const EB=[[8.96,11.22,'INDICE 1/4'],[11.24,14.6,'INDICE 2/4'],[14.62,18.66,'INDICE 3/4'],[18.68,22.05,'INDICE 4/4'],[98.5,103.45,'INDICE 1 ✓'],[103.5,105.25,'INDICE 2 ✓'],[95.45,96.9,'LA RÉPONSE']];
+
+/* ---------- captions ---------- */
+const capRoot=document.getElementById('caps');
+GR.forEach(g=>{
+  const el=document.createElement('div');el.className='cap';
+  const wsp=ws=>ws.map(w=>`<span class="w" data-s="${w.s}">${w.w}</span>`).join('');
+  const L=g.kw.w.length;let fs=Math.min(170,Math.floor(900/(L*0.56+0.3)));
+  el.innerHTML=`<div class="eb" style="display:none"></div>${g.pre.length?`<div class="sm">${wsp(g.pre)}</div>`:''}<div class="kw ${g.st}" style="font-size:${fs}px"><span class="w" data-s="${g.kw.s}">${g.kw.w}${g.q?'<span style="font-weight:800"> ?</span>':''}</span></div>${g.post.length?`<div class="sm" style="margin-top:6px">${wsp(g.post)}</div>`:''}`;
+  el.style.display='none';capRoot.appendChild(el);g.el=el;
+});
+// keyword whoosh-free soft tick on accent keywords
+GR.forEach(g=>{if(g.st==='acc')sfx(g.kw.s,'click',.35)});
+
+function render(t){
+  const f=doFS(t);
+  const th=f?f.th:'v';
+  LZ.forEach(z=>{const on=t>=z.a&&t<z.b+0.15;z.e.style.opacity=on&&!f?Math.min(1,1-P(t,z.b,.15)):0;if(on&&!f)z.upd(z.e,t)});
+  const capY=f?f.capY:1330;
+  GR.forEach(g=>{
+    const on=t>=g.s-0.05&&t<g.e+0.12;
+    if(!on){g.el.style.display='none';return}
+    g.el.style.display='flex';
+    const out=P(t,g.e,0.12);
+    g.el.style.opacity=1-out;g.el.style.filter=out>0?`blur(${out*10}px)`:'none';
+    g.el.className='cap'+(th==='w'?'':' shad');
+    g.el.style.color=th==='w'?'#111':'#fff';
+    g.el.style.top=capY+'px';g.el.style.transform='translateY(-50%)';
+    const eb=g.el.querySelector('.eb');const ebx=EB.find(x=>t>=x[0]&&t<x[1]);
+    if(ebx){eb.style.display='block';eb.textContent=ebx[2];eb.style.color=th==='w'?'#111':'#fff';eb.style.borderColor=th==='w'?'rgba(0,0,0,.5)':'rgba(255,255,255,.55)'}else eb.style.display='none';
+    g.el.querySelectorAll('.w').forEach(w=>{
+      const s=+w.dataset.s;const p=P(t,s,0.22);const isK=w.parentNode.classList.contains('kw');
+      w.style.opacity=t<s?0:clamp(p*1.6);
+      w.style.filter=`blur(${(1-oC(p))*(isK?14:8)}px)`;
+      const sc=isK?lerp(1.14,1,oC(P(t,s,.3))):1;
+      w.style.transform=`translateY(${lerp(isK?0:14,0,oC(p))}px) scale(${sc})`;
+      // grey -> white (reference look)
+      const c=P(t,s,0.32);
+      if(th==='w'){w.style.color=''}else if(!w.parentNode.classList.contains('acc')){const v=Math.round(lerp(150,255,c));w.style.color=`rgb(${v},${v},${v})`}else{w.style.color=''}
+    });
+  });
+  // flash at music switch
+  document.getElementById('flash').style.opacity=t>=31.62?0.9*(1-oC(P(t,31.62,.45))):0;
+}
+sfx(31.62,'impact',0.0);
+window.SFXL=SFX;
+</script></body></html>
