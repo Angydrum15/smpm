@@ -1,0 +1,1 @@
+between(t,31.62,31.78)+between(t,40.39,40.53)+between(t,42.11,42.25)+between(t,55.04,55.18)+between(t,56.74,56.88)+between(t,81.74,81.88)+between(t,83.56,83.70)+between(t,96.89,97.03)+between(t,98.39,98.53)

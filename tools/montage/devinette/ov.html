@@ -28,7 +28,8 @@ body{font-family:IT,sans-serif;color:#fff}
 .h{font-weight:900;color:#fff}.m{font-family:JB;font-weight:700;letter-spacing:.15em}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 </style></head><body>
-<div id="fs"></div>
+<div id="fs"></div><div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><img src="img/iphone.jpg"><img src="a/applecard.png"><img src="a/logo.png"><img src="img/ps.jpg"></div>
+<div id="fx"><div id="leak" class="abs" style="inset:-200px;opacity:0"></div><div id="leak2" class="abs" style="inset:0;opacity:0"></div><div id="bok" class="abs" style="inset:0"></div></div>
 <div id="lzs"></div>
 <div id="caps"></div>
 <div id="flash"></div>
@@ -140,8 +141,9 @@ GR.forEach(g=>{
 // keyword whoosh-free soft tick on accent keywords
 GR.forEach(g=>{if(g.st==='acc')sfx(g.kw.s,'click',.35)});
 
-function render(t){
+async function render(t){
   const f=doFS(t);
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
   const th=f?f.th:'v';
   LZ.forEach(z=>{const on=t>=z.a&&t<z.b+0.15;z.e.style.opacity=on&&!f?Math.min(1,1-P(t,z.b,.15)):0;if(on&&!f)z.upd(z.e,t)});
   const capY=f?f.capY:1330;
@@ -167,9 +169,40 @@ function render(t){
       if(th==='w'){w.style.color=''}else if(!w.parentNode.classList.contains('acc')){const v=Math.round(lerp(150,255,c));w.style.color=`rgb(${v},${v},${v})`}else{w.style.color=''}
     });
   });
-  // flash at music switch
-  document.getElementById('flash').style.opacity=t>=31.62?0.9*(1-oC(P(t,31.62,.45))):0;
+  fx(t,!!f);
 }
 sfx(31.62,'impact',0.0);
+
+/* ---------- dynamic FX ---------- */
+const CUTS=[0.86,1.96,2.67,3.86,5.31,7.46,8.88,11.23,14.45,16.99,18.61,19.53,21.85,23.10,26.93,37.25,41.59,44.45,54.32,59.07,78.82,84.04,86.14,92.43,95.12,108.6];
+const HITS=CUTS.concat(FS.flatMap(f=>[f.a,f.b])).sort((a,b)=>a-b);
+CUTS.forEach((c,i)=>sfx(c-0.12,['whs1','whs3','whs2'][i%3],0.42));
+// bokeh particles
+const bok=document.getElementById('bok');const BK=[];
+let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+for(let i=0;i<16;i++){const e=document.createElement('div');const r=40+rnd()*110;const warm=rnd()<.7;
+ e.style.cssText=`position:absolute;width:${r*2}px;height:${r*2}px;border-radius:50%;background:radial-gradient(circle,${warm?'rgba(255,200,130,.55)':'rgba(190,220,255,.45)'} 0%,rgba(255,255,255,0) 70%)`;
+ bok.appendChild(e);BK.push({e,r,x:rnd()*1080,y:rnd()*1920,vx:(rnd()-.5)*18,vy:-6-rnd()*16,ph:rnd()*6.28,sp:.4+rnd()*.8});}
+const leak=document.getElementById('leak'),leak2=document.getElementById('leak2');
+function fx(t,fsOn){
+  // bokeh drift (subtle)
+  BK.forEach(b=>{let x=(b.x+b.vx*t)%1280;if(x<-200)x+=1280;let y=((b.y+b.vy*t)%2200+2200)%2200-150;
+    const o=(fsOn?0.25:1)*(0.15+0.11*Math.sin(t*b.sp+b.ph));b.e.style.transform=`translate(${x-b.r}px,${y-b.r}px)`;b.e.style.opacity=o});
+  // light leak sweep on every hit
+  let best=null;for(const h of HITS){if(t>=h-0.05&&t<h+0.75)best=h}
+  if(best!==null){const p=clamp((t-best+0.05)/0.8);const a=Math.sin(Math.PI*p);
+    const hue=(HITS.indexOf(best)%3);const col=['255,150,60','255,90,120','255,210,120'][hue];
+    leak.style.opacity=0.55*a;leak.style.background=`radial-gradient(ellipse 55% 40% at ${lerp(-10,110,p)}% ${lerp(15,55,p)}%,rgba(${col},.85) 0%,rgba(${col},.25) 45%,rgba(${col},0) 75%)`;}
+  else leak.style.opacity=0;
+  // slow ambient edge glow
+  const g=0.10+0.06*Math.sin(t*0.7);leak2.style.opacity=fsOn?0:1;
+  leak2.style.background=`radial-gradient(ellipse 70% 30% at ${50+40*Math.sin(t*.23)}% -5%,rgba(255,170,90,${g}) 0%,rgba(255,170,90,0) 70%),radial-gradient(ellipse 60% 25% at ${50-40*Math.sin(t*.19)}% 105%,rgba(255,120,80,${g*.8}) 0%,rgba(255,120,80,0) 70%)`;
+  // flashes: soft on cuts, strong at music switch
+  let fl=0;for(const h of HITS){if(t>=h&&t<h+0.3)fl=Math.max(fl,0.32*(1-oC(P(t,h,.25))))}
+  if(t>=31.62)fl=Math.max(fl,0.9*(1-oC(P(t,31.62,.45))));
+  // keyword sparkle flash on accent words
+  GR.forEach(g=>{if(g.st==='acc'&&t>=g.kw.s&&t<g.kw.s+0.2)fl=Math.max(fl,0.12*(1-P(t,g.kw.s,.2)))});
+  document.getElementById('flash').style.opacity=fl;
+}
 window.SFXL=SFX;
 </script></body></html>
