@@ -2,19 +2,25 @@ import numpy as np,wave,json
 SR=48000;DUR=111.06;N=int(DUR*SR);SW=31.62
 def rd(f):
     w=wave.open(f);c=w.getnchannels();assert w.getframerate()==SR;x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768;return x.reshape(-1,c)
-v=rd('a_lev.wav')[:,0];V=np.zeros(N);V[:min(N,len(v))]=v[:N]
+v=rd('a_lev2.wav')[:,0];V=np.zeros(N);V[:min(N,len(v))]=v[:N]
 A=rd('inst_cdp.wav')[int(23*SR):];B=rd('inst_cam.wav')[int(15*SR):]
 def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);H=1/(1+(fc/np.maximum(f,1))**4)
     return np.fft.irfft(X*(H[:,None] if X.ndim>1 else H),len(x),axis=0)
 vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
-def gain(m):return vr/np.sqrt(np.mean(hp(m[:SR*60])**2))*10**(-12/20)
+def gain(m):return vr/np.sqrt(np.mean(hp(m[:SR*60])**2))*10**(-15/20)
 M=np.zeros((N,2))
 na=int(SW*SR);a=A[:na]*gain(A);M[:na]=a
 f0=int((SW-1.6)*SR);M[f0:na]*=np.linspace(1,0,na-f0)[:,None]**1.5
 fi=int(.25*SR);M[:fi]*=np.linspace(0,1,fi)[:,None]
 b=B[:N-na]*gain(B);fb=int(.03*SR);b[:fb]*=np.linspace(0,1,fb)[:,None];M[na:na+len(b)]=b
 fo=int(2.2*SR);M[-fo:]*=np.linspace(1,0,fo)[:,None]
+# ---- ducking under voice
+Wd=json.load(open('words_wh.json'));D=np.zeros(N)
+for d in Wd:
+    a=int(max(0,d['s']-0.12)*SR);b=min(N,int((d['e']+0.15)*SR));D[a:b]=1
+k=int(.15*SR);D=np.convolve(D,np.ones(k)/k,'same')
+M*=(10**(-4*D/20))[:,None]
 # ---- riser (2.1 s) + soft boom
 rng=np.random.default_rng(7);L=int(2.1*SR);tt=np.arange(L)/SR;R=np.zeros((L,2))
 fc=400*(9000/400)**(tt/2.1)

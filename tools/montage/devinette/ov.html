@@ -174,7 +174,7 @@ async function render(t){
 sfx(31.62,'impact',0.0);
 
 /* ---------- dynamic FX (CapCut-style transitions) ---------- */
-const FXT={white:['whs2',.5],burn:['whs1',.55],blur:['whs3',.5],glitch:['glitch',.4],grad:['swish',.5],dust:['whs2',.45],big:['whs1',0]};
+const FXT={flash:['whs2',.45],burn:['whs1',.55],blur:['whs3',.45],glitch:['glitch',.4],grad:['swish',.5],dust:['whs2',.4],big:['whs1',0],zoomin:['whs3',.5],whip:['whs1',.6],spin:['whs2',.55],shake:['thud',.45],bw:['shutter',.5]};
 HITS.forEach(([h,ty])=>{const [n,g]=FXT[ty];if(g>0)sfx(h-0.12,n,g)});
 const fxl=document.getElementById('fxl');
 let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -182,7 +182,7 @@ function fx(t,fsOn){
   let html='';let fl=0;
   for(const [h,ty] of HITS){
     const d=t-h;if(d<-0.25||d>0.8)continue;
-    if(ty==='white'||ty==='big'){fl=Math.max(fl,d<0?clamp((d+0.08)/0.08)*0.85:(1-oC(clamp(d/(ty==='big'?0.5:0.35))))*(ty==='big'?1:0.92))}
+    if(ty==='flash'||ty==='big'||ty==='bw'){const pk=ty==='big'?1:ty==='bw'?0.4:0.75;fl=Math.max(fl,d<0?clamp((d+0.06)/0.06)*pk:(1-oC(clamp(d/(ty==='big'?0.5:0.28))))*pk)}
     if(ty==='burn'||ty==='big'){ // red/orange film burn sweeping across
       const p=clamp((d+0.22)/0.75);const a=Math.sin(Math.PI*p);const k=Math.round(h*10)%4;
       const x0=[-30,130,-30,130][k],x1=[130,-30,110,-10][k],y0=[20,10,90,80][k],y1=[70,85,10,20][k];
@@ -192,7 +192,7 @@ function fx(t,fsOn){
     }
     if(ty==='grad'&&d>-0.05&&d<0.25){const o=d<0.07?1:1-P(d,0.07,0.18);const k=Math.round(h*10)%2;
       html+=`<div class="abs" style="inset:0;opacity:${o.toFixed(3)};background:${k?'linear-gradient(180deg,#f7a6c4 0%,#c86dd7 55%,#5b4bd1 100%)':'linear-gradient(170deg,#fff3c4 0%,#ffc35c 45%,#ff7a2f 100%)'}"></div>`}
-    if((ty==='dust'||ty==='burn'||ty==='glitch')&&d>-0.1&&d<0.6){ // old-film scratches & specks
+    if((ty==='dust'||ty==='glitch')&&d>-0.1&&d<0.6){ // old-film scratches & specks
       const o=Math.sin(Math.PI*clamp((d+0.1)/0.7));sd=Math.floor(t*30)*7919+13;
       let g='';for(let i=0;i<(ty==='dust'?26:12);i++){const x=rnd()*1080,y=rnd()*1920,r=2+rnd()*7;g+=`<div class="abs" style="left:${x}px;top:${y}px;width:${r}px;height:${r*(0.6+rnd())}px;border-radius:50%;background:rgba(255,255,255,${0.5+rnd()*0.5})"></div>`}
       for(let i=0;i<(ty==='dust'?4:2);i++){const x=rnd()*1080;g+=`<div class="abs" style="left:${x}px;top:0;width:${2+rnd()*3}px;height:1920px;background:rgba(255,255,255,${0.25+rnd()*0.4})"></div>`}
