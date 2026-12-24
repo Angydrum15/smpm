@@ -1,0 +1,1 @@
+between(t,2.470,2.890)+between(t,14.250,14.670)+between(t,24.690,25.110)+between(t,51.280,51.700)+between(t,63.340,63.760)+between(t,78.620,79.040)+between(t,90.070,90.490)+between(t,102.580,103.000)
