@@ -75,11 +75,11 @@ sfx(7.35,'whs2',.45);sfx(7.65,'shine',.4);
 // apps
 hero(11.28,13.95,`<div style="${BAND}">${[['a/snapplus.jpg','t1'],['a/capcut.jpg','t2'],['a/applemusic.png','t3']].map(([s,c])=>`<div class="tile ${c}" style="width:220px;height:220px"><img src="${s}"></div>`).join('')}</div>`,
  (r,t)=>{const T=[11.35,12.19,13.23];['.t1','.t2','.t3'].forEach((c,i)=>{const e=$$(r,c);e.dataset.b=`rotate(${[-6,0,6][i]}deg)`;slam(e,t,T[i]);e.style.outline=t>=T[i]&&(i===2||t<T[i+1])?'6px solid #e6f12f':'none';e.style.outlineOffset='8px'})});
-[11.35,12.19,13.23].forEach(a=>sfx(a,'stamp',.4));
+[11.35,12.19,13.23].forEach(a=>{sfx(a,'stamp',.75);sfx(a+0.02,'pop2',.5)});
 // jeux + apps
 hero(15.3,17.1,`<div style="${BAND}"><div style="display:grid;grid-template-columns:repeat(4,130px);gap:22px">${Array.from({length:8},(_,i)=>{const lime=[0,3,5,6].includes(i);return `<div class="g" style="width:130px;height:130px;border-radius:30px;${lime?'background:linear-gradient(160deg,#f4fb6a,#a9b300)':'background:rgba(20,20,20,.72);border:2px solid rgba(255,255,255,.18)'};box-shadow:0 16px 40px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center">${ico(['apple','tiktok','snapchat','applemusic','icloud','apple','instagram','whatsapp'][i],62,lime?'#111':'#fff')}</div>`}).join('')}</div></div>`,
  (r,t)=>{r.querySelectorAll('.g').forEach((e,i)=>pop(e,t,15.35+i*0.05,.2,.35))});
-for(let i=0;i<8;i+=2)sfx(15.35+i*0.05,'pop',.25);
+for(let i=0;i<8;i++)sfx(15.35+i*0.05,i%2?'pop2':'pop',.55);sfx(15.6,'shine',.45);
 // TikTok
 hero(19.0,20.25,`<div style="${BAND}"><div class="tk" style="width:210px;height:210px;border-radius:52px;background:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #e6f12f,0 30px 70px rgba(0,0,0,.45)">${ico('tiktok',130)}</div><div class="ar hw lime" style="font-size:200px;text-shadow:0 6px 30px rgba(0,0,0,.4)">↑</div></div>`,
  (r,t)=>{pop($$(r,'.tk'),t,19.04);const a=$$(r,'.ar');pop(a,t,19.15);a.style.transform+=` translateY(${-30*Math.abs(Math.sin((t-19)*9))}px)`});
@@ -88,10 +88,10 @@ sfx(19.04,'riser2',.3);sfx(19.15,'pop',.35);
 hero(20.3,21.42,`${OFF}${glow(150,300,380,.8)}${glow(950,1700,300,.6)}<div class="ctr" style="top:420px"><div class="cw" style="position:relative;width:620px;height:390px"><div class="wf" style="position:absolute;inset:0;border-radius:40px"><div style="position:absolute;left:50px;top:120px;width:110px;height:80px;border-radius:14px;border:5px solid #1b1b1b"></div><div class="ln" style="position:absolute;left:50px;bottom:76px;width:320px"></div><div class="ln" style="position:absolute;left:50px;bottom:44px;width:200px"></div><div style="position:absolute;right:50px;top:50px;display:flex"><div style="width:64px;height:64px;border-radius:50%;border:5px solid #1b1b1b"></div><div style="width:64px;height:64px;border-radius:50%;border:5px solid #1b1b1b;margin-left:-26px"></div></div></div><div class="x" style="position:absolute;left:-30px;top:180px;height:32px;border-radius:16px;background:#e6f12f;border:4px solid #1b1b1b;transform:rotate(-22deg);transform-origin:left center;width:0"></div></div></div>`,
  (r,t)=>{bgIn(r,t,20.3,21.42);rise($$(r,'.cw'),t,20.32,.3);$$(r,'.x').style.width=(oE(P(t,20.85,.2))*720)+'px'},{light:1});
 sfx(20.32,'whs3',.35);sfx(20.85,'slash',.45);
-// AIRTEL
-hero(22.0,22.88,`<div style="${BAND}"><div class="ai" style="width:220px;height:220px;border-radius:54px;background:#e40000;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(0,0,0,.45)">${ico('airtel',150,'#fff')}</div></div>`,
- (r,t)=>{pop($$(r,'.ai'),t,22.12)});
-sfx(22.19,'coin',.45);
+// AIRTEL — red band (like the earlier montages)
+hero(21.95,22.95,`<div class="abs bd" style="left:0;right:0;top:810px;height:320px;background:#e40000;transform-origin:left;box-shadow:0 30px 70px rgba(0,0,0,.35)"></div><div class="abs" style="left:0;right:0;top:810px;height:320px;display:flex;align-items:center;justify-content:center;gap:34px"><div class="ai" style="width:170px;height:170px;border-radius:42px;background:#fff;display:flex;align-items:center;justify-content:center">${ico('airtel',115,'#e40000')}</div><div class="w" style="text-align:left"><div class="sm" style="font-size:50px">tu paies par</div><div class="hw" style="font-size:136px">Airtel Money</div></div></div>`,
+ (r,t)=>{const b=$$(r,'.bd');b.style.transform=`scaleX(${oE(P(t,21.97,.25))})`;pop($$(r,'.ai'),t,22.08);slideIn($$(r,'.w'),t,22.14,500,.3)});
+sfx(21.97,'whs1',.6);sfx(22.08,'pop',.5);sfx(22.19,'coin',.7);
 // LOGO on cream + glow
 hero(23.08,24.35,`<div class="abs bgo" style="inset:0;background:#f6f3e6"></div><div class="abs gl" style="inset:0">${glow(540,700,560,.9)}</div><div class="ctr" style="top:420px;height:600px"><img class="lg" src="a/logo.png" style="width:820px;filter:brightness(0)"></div>`,
  (r,t)=>{bgIn(r,t,23.08,24.35);const gl=$$(r,'.gl');gl.style.opacity=Math.min(P(t,23.08,.2),1-P(t,24.27,.08));gl.style.transform=`scale(${lerp(.6,1.1,oC(P(t,23.08,1.2)))})`;const e=$$(r,'.lg');const q=oE(P(t,23.12,.45));e.style.transform=`scale(${lerp(1.5,1,q)+0.04*P(t,23.5,.8)})`;e.style.filter=`brightness(0) blur(${(1-q)*16}px)`;e.style.opacity=1-P(t,24.27,.08)},{light:1});
