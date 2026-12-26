@@ -8,16 +8,25 @@ def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);H=1/(1+(fc/np.maximum(f,1))**4)
     return np.fft.irfft(X*(H[:,None] if X.ndim>1 else H),len(x),axis=0)
 vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
-g=vr/np.sqrt(np.mean(hp(A[:SR*40])**2))*10**(-14/20)
+g=vr/np.sqrt(np.mean(hp(A[:SR*40])**2))*10**(-21/20)
 M=np.zeros((N,2));a=A[:N]*g;M[:len(a)]=a
 fi=int(.2*SR);M[:fi]*=np.linspace(0,1,fi)[:,None];fo=int(1.5*SR);M[-fo:]*=np.linspace(1,0,fo)[:,None]
-Wd=json.load(open('words_wh.json'));D=np.zeros(N)
+Wd=json.load(open('words_fin.json'));D=np.zeros(N)
 for d in Wd:
     i=int(max(0,d['s']-0.1)*SR);j=min(N,int((d['e']+0.12)*SR));D[i:j]=1
-k=int(.12*SR);D=np.convolve(D,np.ones(k)/k,'same');M*=(10**(-4*D/20))[:,None]
+k=int(.12*SR);D=np.convolve(D,np.ones(k)/k,'same');M*=(10**(-6*D/20))[:,None]
 S=np.load('../ja/sfxlib2.npy',allow_pickle=True).item();X=np.zeros((N,2))
 for t,ty,gg in json.load(open('sfx.json')):
     s=S[ty];i=max(0,int(t*SR));j=min(N,i+len(s));pan=((hash((t,ty))%100)/100-.5)*.4
-    X[i:j,0]+=s[:j-i]*gg*(1-pan)*.40;X[i:j,1]+=s[:j-i]*gg*(1+pan)*.40
-out=V[:,None]*np.array([1,1])+M+X;out=out/np.max(np.abs(out))*.9
+    X[i:j,0]+=s[:j-i]*gg*(1-pan)*.24;X[i:j,1]+=s[:j-i]*gg*(1+pan)*.24
+X*=(10**(-8*D/20))[:,None]
+out=V[:,None]*np.array([1,1])+M+X;out=out*0.7
+print('peak',np.max(np.abs(out)))
+for nm,sig in [('voice',V[:,None]*.7),('music',M*.7),('sfx',X*.7)]:
+    act=D>0.5;print(nm,'dB during words',round(20*np.log10(np.sqrt(np.mean(sig[act]**2))+1e-9),1),'outside',round(20*np.log10(np.sqrt(np.mean(sig[~act]**2))+1e-9),1))
+out=np.clip(out,-1,1)
 w=wave.open('mix_pre.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes());w.close();print('g',g)
+def st(sig,w=int(.05*SR)):
+    p=(sig**2).mean(1) if sig.ndim>1 else sig**2;n=len(p)//w;return 10*np.log10(p[:n*w].reshape(n,w).mean(1)+1e-12)
+v=st(V);xs=st(X);mm=st(M)
+print('voice 50ms p90',round(np.percentile(v,90),1),'sfx 50ms p99',round(np.percentile(xs,99),1),'max',round(xs.max(),1),'music p90',round(np.percentile(mm,90),1))
