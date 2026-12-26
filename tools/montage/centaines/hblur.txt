@@ -1,0 +1,1 @@
+between(t,0.68,1.72)+between(t,4.15,5.25)+between(t,7.28,8.95)+between(t,11.4,13.82)+between(t,15.5,17.25)+between(t,19.0,20.28)+between(t,28.3,30.85)+between(t,35.2,36.55)+between(t,37.4,38.8)
