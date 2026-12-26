@@ -8,7 +8,7 @@ def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);H=1/(1+(fc/np.maximum(f,1))**4)
     return np.fft.irfft(X*(H[:,None] if X.ndim>1 else H),len(x),axis=0)
 vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
-g=vr/np.sqrt(np.mean(hp(A[:SR*40])**2))*10**(-21/20)
+g=vr/np.sqrt(np.mean(hp(A[:SR*40])**2))*10**(-17/20)
 M=np.zeros((N,2));a=A[:N]*g;M[:len(a)]=a
 fi=int(.2*SR);M[:fi]*=np.linspace(0,1,fi)[:,None];fo=int(1.5*SR);M[-fo:]*=np.linspace(1,0,fo)[:,None]
 Wd=json.load(open('words_fin.json'));D=np.zeros(N)
