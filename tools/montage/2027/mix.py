@@ -8,7 +8,7 @@ def hp(x,fc=250):
     X=np.fft.rfft(x,axis=0);f=np.fft.rfftfreq(len(x),1/SR);H=1/(1+(fc/np.maximum(f,1))**4)
     return np.fft.irfft(X*(H[:,None] if X.ndim>1 else H),len(x),axis=0)
 vr=np.sqrt(np.mean(hp(V)[np.abs(V)>0.02]**2))
-g=vr/np.sqrt(np.mean(hp(A[:SR*33])**2))*10**(-7.5/20)
+g=vr/np.sqrt(np.mean(hp(A[:SR*33])**2))*10**(-12/20)
 M=np.zeros((N,2));a=A[:N]*g;M[:len(a)]=a
 fi=int(.2*SR);M[:fi]*=np.linspace(0,1,fi)[:,None];fo=int(1.5*SR);M[-fo:]*=np.linspace(1,0,fo)[:,None]
 Wd=json.load(open('words_fin.json'));D=np.zeros(N)
@@ -18,7 +18,7 @@ k=int(.12*SR);D=np.convolve(D,np.ones(k)/k,'same');M*=(10**(-6*D/20))[:,None]
 S=np.load('../ja/sfxlib2.npy',allow_pickle=True).item();X=np.zeros((N,2))
 for t,ty,gg in json.load(open('sfx.json')):
     s=S[ty];i=max(0,int(t*SR));j=min(N,i+len(s));pan=((hash((t,ty))%100)/100-.5)*.4
-    X[i:j,0]+=s[:j-i]*gg*(1-pan)*.48;X[i:j,1]+=s[:j-i]*gg*(1+pan)*.48
+    X[i:j,0]+=s[:j-i]*gg*(1-pan)*.36;X[i:j,1]+=s[:j-i]*gg*(1+pan)*.36
 X*=(10**(-4*D/20))[:,None]
 out=V[:,None]*np.array([1,1])+M+X;out=out*0.7
 print('peak',np.max(np.abs(out)))
