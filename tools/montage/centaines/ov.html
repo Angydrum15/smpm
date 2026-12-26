@@ -75,7 +75,7 @@ sfx(7.35,'whs2',.45);sfx(7.65,'shine',.4);
 // apps
 hero(11.28,13.95,`<div style="${BAND}">${[['a/snapplus.jpg','t1'],['a/capcut.jpg','t2'],['a/applemusic.png','t3']].map(([s,c])=>`<div class="tile ${c}" style="width:220px;height:220px"><img src="${s}"></div>`).join('')}</div>`,
  (r,t)=>{const T=[11.35,12.19,13.23];['.t1','.t2','.t3'].forEach((c,i)=>{const e=$$(r,c);e.dataset.b=`rotate(${[-6,0,6][i]}deg)`;slam(e,t,T[i]);e.style.outline=t>=T[i]&&(i===2||t<T[i+1])?'6px solid #e6f12f':'none';e.style.outlineOffset='8px'})});
-[11.35,12.19,13.23].forEach(a=>{sfx(a,'stamp',.75);sfx(a+0.02,'pop2',.5)});
+[11.35,12.19,13.23].forEach(a=>{sfx(a-0.12,'whs1',.7);sfx(a,'stamp',.9);sfx(a+0.01,'shutter',.6);sfx(a+0.03,'pop2',.6)});
 // jeux + apps
 hero(15.3,17.1,`<div style="${BAND}"><div style="display:grid;grid-template-columns:repeat(4,130px);gap:22px">${Array.from({length:8},(_,i)=>{const lime=[0,3,5,6].includes(i);return `<div class="g" style="width:130px;height:130px;border-radius:30px;${lime?'background:linear-gradient(160deg,#f4fb6a,#a9b300)':'background:rgba(20,20,20,.72);border:2px solid rgba(255,255,255,.18)'};box-shadow:0 16px 40px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center">${ico(['apple','tiktok','snapchat','applemusic','icloud','apple','instagram','whatsapp'][i],62,lime?'#111':'#fff')}</div>`}).join('')}</div></div>`,
  (r,t)=>{r.querySelectorAll('.g').forEach((e,i)=>pop(e,t,15.35+i*0.05,.2,.35))});
@@ -159,8 +159,8 @@ window.SFXL=SFX;
 </script><script src="hits.js"></script><script>
 HITS=window.HITS||[];
 // a sound on EVERY transition
-const HS={zoomin:['whs1',.55,-0.08],whip:['swish',.65,-0.1],flash:['shutter',.6,0],spin:['whs2',.6,-0.1],shake:['thud',.75,0],blur:['whs3',.55,-0.1],bw:['shutter',.5,0],grad:['shine',.55,-0.02]};
-for(const [h,ty] of HITS){const [n,g,o]=HS[ty]||['click',.5,0];const near=SFX.some(s=>Math.abs(s[0]-(h+o))<0.09&&s[2]>=g);sfx(h+o,n,near?g*0.6:g);}
+const HS={zoomin:['whs1',.85,-0.08],whip:['swish',.9,-0.1],flash:['shutter',.9,0],spin:['whs2',.85,-0.1],shake:['thud',.95,0],blur:['whs3',.8,-0.1],bw:['shutter',.8,0],grad:['shine',.8,-0.02]};
+for(const [h,ty] of HITS){const [n,g,o]=HS[ty]||['click',.5,0];sfx(h+o,n,g);}
 // soft tick on each lime key phrase
 for(const c of CH){if(c.lime&&c.key.length){const s=c.key[0].s;if(!SFX.some(x=>Math.abs(x[0]-s)<0.12))sfx(s,'click',.3);}}
 </script></body></html>
